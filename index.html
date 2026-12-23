@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltix — Assistência técnica em Recife</title>
+<meta name="description" content="Conserto de celulares, videogames, computadores e TVs em Recife. Consulte seu reparo e veja como chegar à Voltix.">
+<link rel="icon" href="imagens/marca/voltix.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="assets/ScrollTrigger.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="inicio">
+<header><div class="wrap bar">
+<a class="logo" href="#inicio"><img src="imagens/marca/voltix.svg" alt="">Voltix</a>
+<nav id="links"><a href="#inicio" aria-current="location">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#agendar">Agendar reparo</a><a href="#local">Localização</a></nav>
+<button class="btn track"><i data-icon="search"></i>Consultar reparo</button>
+<button class="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><i data-icon="menu"></i></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap intro">
+<div class="copy">
+<div class="tag">Assistência técnica especializada</div>
+<h1>Seu aparelho<br><span>em boas mãos.</span></h1>
+<p>Consertamos celulares, videogames, computadores e TVs com peças de qualidade e garantia de 90 dias.</p>
+<div class="actions"><a class="btn" href="#servicos">Ver serviços <i data-icon="down"></i></a><a class="btn light" href="#local"><i data-icon="pin"></i>Como chegar</a></div>
+</div>
+<div class="show" aria-label="Aparelhos atendidos" role="region">
+<div class="orbit"><b></b><b></b><b></b></div>
+<div id="scene" aria-hidden="true"></div>
+</div></div></section>
+<section class="wrap block" id="servicos"><div class="tag">Nossos serviços</div>
+<h2>O que você precisa consertar?</h2><div id="cards"></div>
+<div class="promo" role="region" aria-label="Reparos em destaque">
+<div class="pitch">
+<div><div class="pitch-copy"></div><a class="btn" href="#agendar">Agendar reparo <i data-icon="arrow"></i></a></div>
+<div class="pitch-images" aria-hidden="true"></div>
+</div>
+<div class="switch"><button class="prev" aria-label="Serviço anterior"><i data-icon="left"></i></button><b></b><button class="next" aria-label="Próximo serviço"><i data-icon="right"></i></button></div>
+</div></section>
+<section id="sobre"><div class="wrap block split">
+<div><div class="tag">Sobre nós</div><h2>Conheça a Voltix</h2><p>Somos uma oficina independente de eletrônicos no Recife Antigo. Nossa equipe cuida do seu aparelho desde o primeiro diagnóstico até os testes finais na bancada.</p><button class="btn track"><i data-icon="search"></i>Consultar reparo</button></div>
+<div class="steps"><article><i data-icon="search"></i><div><h3>Diagnóstico e orçamento</h3><p>Traga o aparelho à loja. Explicamos a falha, o custo e o prazo antes de começar.</p></div></article>
+<article><i data-icon="tool"></i><div><h3>Reparo autorizado por você</h3><p>Após sua aprovação, fazemos o conserto. Acompanhe cada etapa com o código do comprovante.</p></div></article>
+<article><i data-icon="shield"></i><div><h3>Testes e garantia</h3><p>Testamos o aparelho antes da retirada e damos 90 dias de garantia no serviço.</p></div></article></div>
+</div></section>
+<section class="wrap block" id="estrutura">
+<div class="tag">Nossa estrutura</div><h2>Por dentro da oficina</h2>
+<div class="tour">
+<article><div class="photo"><img loading="lazy" src="imagens/oficina/recepcao.png" alt="Recepção branca e azul da Voltix com poltronas e vista para a oficina"></div>
+<h3>Atendimento e triagem</h3><p>Na recepção, registramos os sintomas, conferimos os acessórios e entregamos o código de acompanhamento. Você pode esperar na sala ao lado enquanto fazemos a primeira avaliação.</p></article>
+<article><div class="photo"><img loading="lazy" src="imagens/oficina/laboratorio.png" alt="Técnico reparando um celular ao lado de um microscópio"></div>
+<h3>Laboratório de eletrônica</h3><p>Na bancada, usamos microscópio para inspecionar conectores e trilhas da placa. Com o multímetro, verificamos a alimentação de cada circuito antes de substituir componentes.</p></article>
+</div></section>
+<section id="agendar"><div class="wrap block split">
+<div><div class="tag">Atendimento na loja</div><h2>Agende seu reparo</h2><p>Escolha quando trazer o aparelho para avaliação. Conte o que aconteceu para a equipe saber por onde começar.</p>
+<div class="note"><i data-icon="clock"></i>O horário é para a entrega do aparelho. O prazo do conserto depende do diagnóstico.</div>
+<small>Simulação local. Nenhum dado é enviado à loja.</small></div>
+<div class="booking">
+<form id="appointment">
+<label>Seu nome<input name="client" required maxlength="60" placeholder="Nome e sobrenome" autocomplete="name" pattern=".*\S.*"></label>
+<label>Aparelho<select name="device" required><option value="">Selecione</option><option>Celular</option><option>Videogame</option><option>Computador</option><option>Televisão</option></select></label>
+<label>Dia da visita<select name="day" required></select></label>
+<label>Horário<select name="hour" required></select></label>
+<label class="full">O que aconteceu?<textarea name="problem" rows="3" required maxlength="500" placeholder="Ex. Meu celular caiu e a tela ficou preta."></textarea></label>
+<button class="btn full">Simular agendamento <i data-icon="arrow"></i></button>
+</form>
+<div id="receipt" role="status" hidden><h3>Agendamento simulado</h3><p></p><button class="btn edit">Alterar</button> <button class="cancel">Cancelar agendamento</button></div>
+</div></div></section>
+<section class="wrap block" id="local"><div class="split"><div class="photo"><img loading="lazy" src="imagens/oficina/fachada.png" alt="Fachada azul da Voltix com entrada de vidro"></div><div><div><div class="tag">Localização</div><h2>Visite nossa loja</h2>
+<address>Praça Rio Branco (Marco Zero), s/n<br>Recife Antigo, Recife – PE</address>
+<small>Localização ilustrativa de uma loja fictícia.</small></div>
+<div><h3><i data-icon="clock"></i>Horário de atendimento</h3>
+<dl><dt>Segunda a sexta</dt><dd>9h às 18h</dd><dt>Sábado</dt><dd>9h às 13h</dd><dt>Domingo e feriados</dt><dd>Fechado</dd></dl></div>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Marco+Zero+Recife+Pernambuco" target="_blank" rel="noopener">Abrir no Google Maps <i data-icon="arrow"></i></a></div></div>
+<iframe title="Mapa da Praça Rio Branco (Marco Zero) em Recife" loading="lazy" src="https://www.google.com/maps?q=Marco+Zero+Recife+Pernambuco&amp;z=16&amp;output=embed" allowfullscreen></iframe>
+</section>
+<section id="faq"><div class="wrap block split"><div><div class="tag">Dúvidas frequentes</div><h2>Antes da sua visita</h2></div>
+<div>
+<details><summary>Preciso agendar para ser atendido?</summary><p>Você também pode vir durante o horário de funcionamento. Sem agendamento, atendemos por ordem de chegada.</p></details>
+<details><summary>O que devo levar junto com o aparelho?</summary><p>Se a falha envolve energia, traga a fonte ou o carregador. Para problemas com o controle do videogame, traga o controle e o cabo que você usa.</p></details>
+<details><summary>Vou perder meus arquivos?</summary><p>O risco depende da falha. Faça uma cópia de segurança se o aparelho ainda ligar. Pedimos autorização antes de formatar ou substituir o armazenamento.</p></details>
+<details><summary>Como sei se o reparo terminou?</summary><p>Abra <button class="track">Consultar reparo</button> e digite o código do comprovante. Quando aparecer “Pronto para retirada”, traga o comprovante até a loja.</p></details>
+<details><summary>O que a garantia cobre?</summary><p>Se a mesma falha voltar em até 90 dias, traga a ordem de serviço para avaliarmos o reparo e as peças substituídas. Novas quedas ou danos por líquido precisam de uma avaliação separada.</p></details>
+</div></div></section></main>
+<footer><div class="wrap">
+<div class="footgrid"><div><a class="logo" href="#inicio"><img src="imagens/marca/voltix.svg" alt="">Voltix</a><p>Assistência técnica independente<br>no Recife Antigo.</p></div>
+<div><h3>Explore</h3><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#estrutura">Nossa estrutura</a></div>
+<div><h3>Atendimento</h3><a href="#agendar">Agendar reparo</a><button class="track">Consultar reparo</button><a href="#faq">Dúvidas frequentes</a></div>
+<div><h3>Visite a Voltix</h3><a href="#local">Praça Rio Branco (Marco Zero), Recife</a><p>Segunda a sexta, 9h às 18h<br>Sábado, 9h às 13h</p></div></div>
+<div class="bar"><small>© 2026 Voltix • Empresa fictícia</small><a href="#inicio">Voltar ao topo ↑</a></div></div></footer>
+<dialog id="details" aria-labelledby="category">
+<button class="close" aria-label="Fechar"><i data-icon="close"></i></button>
+<h2 id="category"></h2>
+<div class="gallery"><button class="prev" aria-label="Modelo anterior"><i data-icon="left"></i></button><figure aria-live="polite"><img alt=""><figcaption></figcaption></figure><button class="next" aria-label="Próximo modelo"><i data-icon="right"></i></button></div>
+<h3>Serviços disponíveis</h3><ul></ul>
+<a class="btn" href="#agendar">Agendar reparo <i data-icon="arrow"></i></a>
+</dialog>
+<dialog id="status" aria-labelledby="check">
+<button class="close" aria-label="Fechar"><i data-icon="close"></i></button>
+<h2 id="check">Consultar reparo</h2><p>Digite o código que aparece no comprovante de entrada do aparelho.</p>
+<form><label for="code">Código do reparo</label><input id="code" required maxlength="16" placeholder="Ex. VX1024" autocomplete="off"><button class="btn">Consultar</button></form>
+<div id="response" role="status"></div>
+<small>Demonstração • Experimente um código</small><div id="samples"></div>
+</dialog>
+</body></html>
